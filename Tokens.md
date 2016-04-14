@@ -55,3 +55,6 @@
     INT_TYPE = 'INT_TYPE'
 
     EOF = 'EOF'
+
+    RETURN = 'FUN_RETURN'
+
