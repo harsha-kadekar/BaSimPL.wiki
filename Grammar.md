@@ -1,3 +1,28 @@
+program -> topLevelDeclarations*
+
+topLevelDeclaration -> functionDecl | GlobalDataDecl | globalAssignment
+
+GlobalDecl -> TYPE_DECL declList SEMICOLON
+
+DataDecl -> TYPE_DECL declList SEMI_COLON
+
+functionDecl -> FUNCT_DEF funcReturnType ID OPEN_BRACE PARAMETER_LIST CLOSE_BRACE funBlock
+
+funReturnType -> VOID | INT_TYPE
+
+declList -> ID { COMA ID }
+
+funBlock -> SEG_OPEN declRegion SEQSTATMENTS SEG_CLOSE
+
+declRegion -> DataDecl*
+
+globalAssignment -> ID ASSIGN_OPERATOR INT SEMI_COLON
+
+PARAMETER_LIST -> TYPE_DECL ID { COMA TYPE_DECL ID }
+
+TYPE_DECL -> INT_TYPE
+
+
 SEQSTATEMENTS -> STATEMENT {STATEMENT}
 
 STATEMENT -> simpleSTATEMENT | compoundSTATEMENT
@@ -66,6 +91,10 @@ EQUALS -> "="
 
 SEMI_COLON -> ";"
 
-IN_MODE -> "in"
+FUNCT_DEF -> "funct"
 
-OUT_MODE -> "out"
+VOID -> "void"
+
+INT_TYPE -> "int"
+
+COMMA -> ","
