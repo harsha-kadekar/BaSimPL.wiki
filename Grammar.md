@@ -27,7 +27,11 @@ SEQSTATEMENTS -> STATEMENT {STATEMENT}
 
 STATEMENT -> simpleSTATEMENT | compoundSTATEMENT
 
-simpleSTATEMENT -> assignmentSTATEMENT | procedureSTATEMENT
+simpleSTATEMENT -> assignmentSTATEMENT | procedureSTATEMENT | returnStatement
+
+returnStatement -> FUN_RETURN ReturnValue SEMI_COLON
+
+ReturnValue -> ID | INT | NULL
 
 compoundSTATEMENT -> ifSTATEMENT | whileSTATEMENT
 
@@ -98,3 +102,5 @@ VOID -> "void"
 INT_TYPE -> "int"
 
 COMMA -> ","
+
+FUN_RETURN -> "return"
