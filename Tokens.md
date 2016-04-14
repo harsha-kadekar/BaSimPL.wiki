@@ -48,8 +48,10 @@
 
     COMMA = 'COMMA'
 
-    IN_MODE = 'IN_MODE'
+    FUNCTION_DEFINITION = 'FUNCT_DEF'
 
-    OUT_MODE = 'OUT_MODE'
+    VOID = 'VOID'
+
+    INT_TYPE = 'INT_TYPE'
 
     EOF = 'EOF'
