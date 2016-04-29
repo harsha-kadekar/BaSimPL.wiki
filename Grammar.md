@@ -1,6 +1,6 @@
 program -> topLevelDeclarations*
 
-topLevelDeclaration -> functionDecl | GlobalDataDecl | globalAssignment
+topLevelDeclaration -> functionDecl | GlobalDataDecl | globalAssignment | globalPushStatement | globalPopStatement | globalStackEmptyStatement
 
 GlobalDecl -> TYPE_DECL declList SEMICOLON
 
@@ -20,14 +20,13 @@ globalAssignment -> ID ASSIGN_OPERATOR INT SEMI_COLON
 
 PARAMETER_LIST -> TYPE_DECL ID { COMA TYPE_DECL ID }
 
-TYPE_DECL -> INT_TYPE
-
+TYPE_DECL -> INT_TYPE | STACK_TYPE
 
 SEQSTATEMENTS -> STATEMENT {STATEMENT}
 
 STATEMENT -> simpleSTATEMENT | compoundSTATEMENT
 
-simpleSTATEMENT -> assignmentSTATEMENT | procedureSTATEMENT | returnStatement
+simpleSTATEMENT -> assignmentSTATEMENT | procedureSTATEMENT | returnStatement | pushStatement | popStatement | stackemptyStatement
 
 returnStatement -> FUN_RETURN ReturnValue SEMI_COLON
 
@@ -104,3 +103,21 @@ INT_TYPE -> "int"
 COMMA -> ","
 
 FUN_RETURN -> "return"
+
+pushStatement -> ID PUSH EXPRESSION SEMICOLON
+
+popStatement -> ID POP ID SEMICOLON
+
+emptyStatement -> ID EMPTY ID SEMICOLON
+
+PUSH -> "push"
+
+POP -> "pop"
+
+EMPTY -> "empty"
+
+globalPushStatement -> ID PUSH EXPRESSION SEMICOLON
+
+globalPopStatement -> ID POP ID SEMICOLON
+
+globalEmptyStatement -> ID EMPTY ID SEMICOLON
