@@ -58,3 +58,18 @@
 
     RETURN = 'FUN_RETURN'
 
+    STACK_TYPE = 'STACK_TYPE'
+
+    BOOLEAN = 'BOOLEAN'
+
+    EMPTYSTACK = 'STACK_EMPTY'
+
+    POP = 'STACK_POP'
+
+    PUSH = 'STACK_PUSH'
+
+    INPUT = '
+
+
+
+
