@@ -68,7 +68,13 @@
 
     PUSH = 'STACK_PUSH'
 
-    INPUT = '
+    INPUT = 'CONSOLE_INPUT'
+
+    OUTPUT = 'CONSOLE_OUTPUT'
+
+    
+
+
 
 
 
