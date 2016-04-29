@@ -50,3 +50,13 @@ JMP label - This instruction is used for branching without condition. When used 
 OR - this will do a logical or of two values. That is D0 || D1. If D0 0 and D1 is 100 then after OR D0, D1 instruction D0 will have 1 as any value other than 0 is considered as logical 1.
 
 AND - this will do a logical and of two values. That is D0 && D1. If D0 0 and D1 is 100 then after AND D0, D1 instruction D0 will have 0. Similarly if D0 100 and D1 is 1 then after operation D1 will have 1 as any value other than 0 is considered as 1.
+
+RET - this will return from function. Before returning it will clear up activation records.
+
+ALOCSTACK - This will allocate the stack either in global namespace or in local namespace.
+
+PUSHST - This will push the element into a stack variable. PUSHST (A0), D0 where D0 has the values to be pushed into the stack. A0 has the address of the stack.
+
+POPST - this will pop the element from the stack variable. POPST (A0), D0 where A0 will have the address of the stack variable. and popped value will reside in D0
+
+EMPTYST - this will check if a stack variable is empty. EMPTYST (A0), D0 where A0 will have the address of the stack variable. and if stack is empty then 1 will be stored in D0 else 0 will be stored in D0.
